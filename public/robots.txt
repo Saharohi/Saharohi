@@ -1,5 +1,8 @@
 User-agent: *
 Disallow: /
 Allow: /$
+Allow: /assets/
+Allow: /favicon.png$
+Allow: /sitemap.xml$
 
 Sitemap: https://saharohi.com/sitemap.xml
