@@ -218,6 +218,20 @@ body.translated-ltr {
   }
 }
 
+/* Gentle downward float for hero scroll cue arrow */
+.scroll-arrow-float {
+  animation: scroll-arrow-float 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-arrow-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
 /* Safari-safe GPU-free soft ambient radial glows (replaces costly blur-[120px+]) */
 .ambient-glow-brand {
   background: radial-gradient(circle, rgba(141, 70, 36, 0.09) 0%, rgba(141, 70, 36, 0.03) 45%, rgba(141, 70, 36, 0) 70%);

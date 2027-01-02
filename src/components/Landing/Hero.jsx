@@ -22,10 +22,10 @@ const Hero = () => {
     return () => clearInterval(timer);
   }, [slides.length]);
 
-  const goToSlide = (nextIndex) => {
-    setSlide((s) => {
-      if (nextIndex === s.current) return s;
-      return { prev: s.current, current: nextIndex };
+  const scrollToMore = () => {
+    document.getElementById('about')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
     });
   };
 
@@ -99,22 +99,27 @@ const Hero = () => {
         </svg>
       </button>
 
-      {/* Bottom Pill Dots Indicator */}
-      <div className="absolute bottom-14 sm:bottom-16 md:bottom-20 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 sm:gap-2.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-white/75 backdrop-blur-md border border-[#6E310E]/15 shadow-sm">
-        {slides.map((_, index) => (
-          <button
-            key={index}
-            type="button"
-            onClick={() => goToSlide(index)}
-            aria-label={`Go to slide ${index + 1}`}
-            className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-              index === currentSlide
-                ? 'w-6 sm:w-7 bg-[#6E310E]'
-                : 'w-2 bg-[#6E310E]/35 hover:bg-[#6E310E]/60'
-            }`}
-          />
-        ))}
-      </div>
+      {/* Scroll Down Cue */}
+      {/* Scroll Down Cue - Slim Pill */}
+<button
+  type="button"
+  onClick={scrollToMore}
+  aria-label="Scroll down to see more"
+  className="absolute bottom-7 sm:bottom-9 left-1/2 -translate-x-1/2 z-20 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF4EE]/75 hover:bg-[#FAF4EE]/95 backdrop-blur-md border border-[#6E310E]/15 text-[#6E310E] transition-all duration-300 shadow-xs cursor-pointer group/scroll"
+>
+  <span className="text-[11px] sm:text-xs font-medium tracking-wider uppercase">
+    Scroll
+  </span>
+  <svg
+    className="w-3.5 h-3.5 transition-transform duration-300 group-hover/scroll:translate-y-0.5"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+    aria-hidden="true"
+  >
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+  </svg>
+</button>
     </div>
   );
 };
