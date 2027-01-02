@@ -72,7 +72,7 @@ const About = () => {
 
         <div className="h-1 bg-gradient-to-r from-[#8D4624] to-[#C87A54] rounded-full mb-7 sm:mb-10 shadow-sm w-20 sm:w-24" />
 
-        <div className="text-[#4A3228] text-base sm:text-lg md:text-xl font-medium leading-relaxed space-y-4 sm:space-y-6">
+        <div className="text-[#4A3228] text-base sm:text-lg md:text-xl font-normal leading-relaxed space-y-4 sm:space-y-6">
           <p>
             Saharohi helps women turn their ideas into a business and take the first step towards making it a reality. This platform supports women from cities, small towns and rural communities to explore business ideas, find suitable mentors and discover useful funding opportunities.
           </p>

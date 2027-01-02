@@ -206,7 +206,7 @@ const AboutContent = () => {
 
           {/* 1. Opening Story Row — Text Left, Warli Tree of Growth Illustration Right */}
           <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-10 items-center">
-            <div className="md:col-span-7 space-y-4 sm:space-y-5 text-[#4A3228] text-base sm:text-lg md:text-[19px] font-medium leading-relaxed text-center md:text-left">
+            <div className="md:col-span-7 space-y-4 sm:space-y-5 text-[#4A3228] text-base sm:text-lg md:text-[19px] font-normal leading-relaxed text-center md:text-left">
               <p>
                 Saharohi helps women turn their ideas into a business and take the first step towards making it a reality. This platform supports women from cities, small towns and rural communities to explore business ideas, find suitable mentors and discover useful funding opportunities.
               </p>
@@ -295,7 +295,7 @@ const AboutContent = () => {
               </svg>
             </div>
 
-            <div className="order-1 md:order-2 md:col-span-7 space-y-4 sm:space-y-5 text-[#4A3228] text-base sm:text-lg md:text-[19px] font-medium leading-relaxed text-center md:text-left">
+            <div className="order-1 md:order-2 md:col-span-7 space-y-4 sm:space-y-5 text-[#4A3228] text-base sm:text-lg md:text-[19px] font-normal leading-relaxed text-center md:text-left">
               <p>
                 The platform connects women with mentors who can offer guidance based on their business idea, field, stage, and specific support needs. It helps women discover relevant government schemes, loans, grants and other funding opportunities for their businesses. Saharohi also connects them with self-help groups to share experiences, learn from one another, and encourage each other.
               </p>
@@ -309,7 +309,7 @@ const AboutContent = () => {
 
           {/* 3. Third Story Row — Text Left, Warli Voice & Regional AI Illustration Right */}
           <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-10 items-center">
-            <div className="md:col-span-7 text-[#4A3228] text-base sm:text-lg md:text-[19px] font-medium leading-relaxed text-center md:text-left">
+            <div className="md:col-span-7 text-[#4A3228] text-base sm:text-lg md:text-[19px] font-normal leading-relaxed text-center md:text-left">
               <p>
                 AI assistant gives personalized experience-based location, language, interests, skills and needs. With regional-language support, voice interaction, simple guidance, and clear recommendations, the platform is designed to be useful even for women who are new to digital platforms.
               </p>
