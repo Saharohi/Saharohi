@@ -16,6 +16,7 @@ const Login = lazy(() => import('./pages/Login'))
 const RoleSelection = lazy(() => import('./pages/RoleSelection'))
 import ProtectedRoute from './components/ProtectedRoute'
 const Saharohi = lazy(() => import('./pages/SaharohiAI/Saharohi'))
+const BusinessJourneyPage = lazy(() => import('./pages/Form/BusinessJourneyPage'))
 
 
 
@@ -59,7 +60,7 @@ function PageLoadingFallback() {
 
   const role = userRole || currentUser?.role || localStorage.getItem('userRole') || 'entrepreneur'
   const usesDashboardLayout = pathname !== '/enterprise/store' &&
-    !['/', '/signup', '/login', '/about', '/aboutus', '/saharohi', '/role-selection'].includes(pathname)
+    !['/', '/signup', '/login', '/about', '/aboutus', '/form', '/saharohi', '/role-selection'].includes(pathname)
 
   if (!usesDashboardLayout) {
     return (
@@ -98,6 +99,7 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/aboutus" element={<AboutPage />} />
+            <Route path="/form" element={<BusinessJourneyPage />} />
             <Route path="/saharohi" element={<Saharohi />} />
             <Route path="/dashboard" element={
               <ProtectedRoute>
