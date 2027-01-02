@@ -8,13 +8,13 @@ import EntrepreneurSidebar from './components/EntrepreneurSidebar'
 import InvestorSidebar from './components/InvestorSidebar'
 import MentorSidebar from './components/MentorSidebar'
 import { useAuth } from './hooks/useAuth'
-const LandingPage = lazy(() => import('./pages/LandingPage'))
+import LandingPage from './pages/LandingPage'
+import AboutPage from './pages/AboutPage'
 const Dashboard = lazy(() => import('./pages/Dashboard'))
 const Signup = lazy(() => import('./pages/Signup'))
 const Login = lazy(() => import('./pages/Login'))
 const RoleSelection = lazy(() => import('./pages/RoleSelection'))
 import ProtectedRoute from './components/ProtectedRoute'
-const AboutPage = lazy(() => import('./pages/AboutPage'))
 const Saharohi = lazy(() => import('./pages/SaharohiAI/Saharohi'))
 
 

@@ -204,6 +204,29 @@ body.translated-ltr {
   }
 }
 
+/* Smooth page switch entrance (GPU-only opacity, no transform so fixed/sticky stay intact) */
+.page-fade-in {
+  animation: page-fade-in 260ms ease-out;
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Safari-safe GPU-free soft ambient radial glows (replaces costly blur-[120px+]) */
+.ambient-glow-brand {
+  background: radial-gradient(circle, rgba(141, 70, 36, 0.09) 0%, rgba(141, 70, 36, 0.03) 45%, rgba(141, 70, 36, 0) 70%);
+}
+
+.ambient-glow-footer {
+  background: radial-gradient(circle, rgba(200, 122, 84, 0.28) 0%, rgba(200, 122, 84, 0.09) 45%, rgba(200, 122, 84, 0) 70%);
+}
+
 :root {
   --dashboard-cream: #fffdf9;
   --dashboard-brand: #8d4624;
@@ -1079,8 +1102,13 @@ body.translated-ltr {
   }
   body {
     @apply bg-background text-foreground;
+    background-color: #fffdf9;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   html {
     @apply font-sans;
+    background-color: #fffdf9;
+    -webkit-overflow-scrolling: touch;
   }
 }

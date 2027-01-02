@@ -227,22 +227,31 @@ export default function Navbar() {
   useEffect(() => {
     if (location.pathname !== '/') {
       setActiveNav(location.pathname);
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      window.scrollTo(0, 0);
       return;
     }
 
     if (location.hash === '#contact') {
       setActiveNav('/#contact');
-      requestAnimationFrame(scrollToFooter);
+      const raf = requestAnimationFrame(scrollToFooter);
+      const timer = setTimeout(scrollToFooter, 120);
+      return () => {
+        cancelAnimationFrame(raf);
+        clearTimeout(timer);
+      };
     } else if (location.hash) {
       setActiveNav(location.hash === '#about' ? '/about' : `/${location.hash}`);
-      document.getElementById(location.hash.slice(1))?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
+      const id = location.hash.slice(1);
+      const raf = requestAnimationFrame(() => {
+        document.getElementById(id)?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
       });
+      return () => cancelAnimationFrame(raf);
     } else {
       setActiveNav('/');
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      window.scrollTo(0, 0);
     }
   }, [location.pathname, location.hash]);
 
@@ -294,9 +303,12 @@ export default function Navbar() {
 
     if (link.href === '/') {
       handleHomeClick();
-    } else if (link.href === '/#contact' && location.pathname === '/') {
+    } else if (
+      link.href === '/#contact' &&
+      (location.pathname === '/' || location.pathname === '/about' || location.pathname === '/aboutus')
+    ) {
       e.preventDefault();
-      if (window.location.hash !== '#contact') {
+      if (location.pathname === '/' && window.location.hash !== '#contact') {
         window.history.replaceState(null, '', '/#contact');
       }
       scrollToFooter();
@@ -327,9 +339,9 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 z-50 w-full transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 w-full [transform:translate3d(0,0,0)] transition-all duration-300 ${
         isScrolled || mobileMenuOpen
-          ? 'bg-white/90 backdrop-blur-md shadow-sm border-b border-neutral-200/50 py-0'
+          ? 'bg-white/92 backdrop-blur-md shadow-sm border-b border-neutral-200/50 py-0'
           : 'bg-transparent py-1.5 sm:py-2'
       }`}
     >

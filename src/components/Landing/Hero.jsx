@@ -52,7 +52,7 @@ const Hero = () => {
       {slides.map((image, index) => (
         <div
           key={index}
-          className={`absolute inset-0 bg-cover bg-[center_top] md:bg-center bg-no-repeat transition-opacity duration-1000 ease-in-out ${
+          className={`absolute inset-0 bg-cover bg-[center_top] md:bg-center bg-no-repeat transition-opacity duration-1000 ease-in-out will-change-[opacity] ${
             index === currentSlide
               ? 'opacity-100 z-[3]'
               : index === prevIndex

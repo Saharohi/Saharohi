@@ -159,8 +159,11 @@ const Upcoming = () => {
   id="upcoming"
   className="relative z-20 -mt-px w-full scroll-mt-20 py-12 sm:py-16 px-4 sm:px-6 md:px-12 bg-white rounded-b-2xl sm:rounded-b-3xl md:rounded-b-[3rem] shadow-[0_20px_50px_rgba(0,0,0,0.12)] overflow-hidden flex justify-center"
 >
-      {/* Soft warm glow behind cards */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[480px] md:w-[600px] h-[320px] sm:h-[480px] md:h-[600px] bg-[#8D4624] blur-[110px] md:blur-[140px] rounded-full pointer-events-none opacity-5" />
+      {/* Soft warm glow behind cards (radial-gradient for smooth Safari scrolling) */}
+      <div
+        aria-hidden="true"
+        className="ambient-glow-brand absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] sm:w-[600px] md:w-[760px] h-[420px] sm:h-[600px] md:h-[760px] rounded-full pointer-events-none"
+      />
 
       <div className="relative z-10 max-w-5xl w-full flex flex-col items-center">
         <div className="flex flex-col items-center text-center mb-10 sm:mb-14 md:mb-16">

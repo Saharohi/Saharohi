@@ -8,7 +8,7 @@ import Contact from '../components/Landing/Contact'
 
 const LandingPage = () => {
   return (
-    <div className="min-h-screen overflow-x-clip">
+    <div className="min-h-screen bg-[#fffdf9] overflow-x-clip page-fade-in">
       <Hero />
       <div className="relative z-10">
         <About />

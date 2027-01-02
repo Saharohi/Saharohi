@@ -82,12 +82,15 @@ const Footer = ({ reveal = false }) => {
       id="contact"
       className={
         reveal
-          ? 'sticky bottom-0 z-0 w-full scroll-mt-20 bg-[#6E310E] -mt-8 sm:-mt-10 md:-mt-12 pt-20 sm:pt-24 md:pt-28 pb-6 sm:pb-8 px-4 sm:px-6 md:px-12 text-[#FAF4EE] overflow-hidden'
-          : 'relative w-full bg-[#6E310E] rounded-t-2xl sm:rounded-t-3xl md:rounded-t-[3rem] pt-12 sm:pt-16 pb-6 sm:pb-8 px-4 sm:px-6 md:px-12 text-[#FAF4EE] overflow-hidden'
+          ? 'sticky bottom-0 z-0 w-full scroll-mt-20 bg-[#6E310E] -mt-8 sm:-mt-10 md:-mt-12 pt-20 sm:pt-24 md:pt-28 pb-6 sm:pb-8 px-4 sm:px-6 md:px-12 text-[#FAF4EE] overflow-hidden [transform:translateZ(0)]'
+          : 'relative z-20 w-full scroll-mt-20 bg-[#6E310E] rounded-t-2xl sm:rounded-t-3xl md:rounded-t-[3rem] pt-12 sm:pt-16 pb-6 sm:pb-8 px-4 sm:px-6 md:px-12 text-[#FAF4EE] overflow-hidden [transform:translateZ(0)]'
       }
     >
-      {/* Warm ambient glow */}
-      <div className="absolute top-0 right-0 w-[300px] sm:w-[400px] md:w-[500px] h-[300px] sm:h-[400px] md:h-[500px] bg-[#C87A54] opacity-20 blur-[90px] md:blur-[120px] rounded-full pointer-events-none -translate-y-1/2 translate-x-1/3" />
+      {/* Warm ambient glow (radial-gradient for smooth Safari scrolling) */}
+      <div
+        aria-hidden="true"
+        className="ambient-glow-footer absolute top-0 right-0 w-[420px] sm:w-[560px] md:w-[680px] h-[420px] sm:h-[560px] md:h-[680px] rounded-full pointer-events-none -translate-y-1/2 translate-x-1/3"
+      />
 
       <div className="max-w-6xl mx-auto relative z-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 mb-7 sm:mb-8 items-start">

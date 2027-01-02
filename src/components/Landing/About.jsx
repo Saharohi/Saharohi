@@ -1,15 +1,15 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 
 const About = () => {
   const btnRef = useRef(null);
-  const [fillProgress, setFillProgress] = useState(0);
+  const fillRef = useRef(null);
 
   useEffect(() => {
     let rafId = null;
 
     const updateFill = () => {
-      if (!btnRef.current) return;
+      if (!btnRef.current || !fillRef.current) return;
       const rect = btnRef.current.getBoundingClientRect();
       const vh = window.innerHeight;
 
@@ -17,13 +17,18 @@ const About = () => {
       const endY = vh * 0.45;
       const raw = (startY - rect.top) / (startY - endY);
       const clamped = Math.min(1, Math.max(0, raw));
+      const clip = `circle(${218 + clamped * 87}px at 50% calc(100% + 220px))`;
 
-      setFillProgress(clamped);
+      fillRef.current.style.clipPath = clip;
+      fillRef.current.style.webkitClipPath = clip;
     };
 
     const onScroll = () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(updateFill);
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        updateFill();
+      });
     };
 
     updateFill();
@@ -36,8 +41,6 @@ const About = () => {
       window.removeEventListener('resize', onScroll);
     };
   }, []);
-
-  const arcRadius = `${218 + fillProgress * 87}px`;
 
   return (
     <section
@@ -56,12 +59,15 @@ const About = () => {
         className="pointer-events-none absolute inset-x-0 top-12 sm:top-16 md:top-20 bottom-0 bg-white"
       />
 
-      {/* Soft warm glow behind content */}
-      <div className="absolute top-24 left-1/2 -translate-x-1/2 w-[320px] sm:w-[480px] md:w-[600px] h-[320px] sm:h-[480px] md:h-[600px] bg-[#8D4624] blur-[110px] md:blur-[140px] rounded-full pointer-events-none opacity-5" />
+      {/* Soft warm glow behind content (radial-gradient for smooth Safari scrolling) */}
+      <div
+        aria-hidden="true"
+        className="ambient-glow-brand absolute top-16 left-1/2 -translate-x-1/2 w-[420px] sm:w-[600px] md:w-[760px] h-[420px] sm:h-[600px] md:h-[760px] rounded-full pointer-events-none"
+      />
 
       <div className="relative z-10 max-w-4xl flex flex-col items-center text-center">
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal italic font-playfair text-[#8D4624] drop-shadow-sm mb-4 sm:mb-6 tracking-tight">
-          About Saharohi
+         Saharohi
         </h2>
 
         <div className="h-1 bg-gradient-to-r from-[#8D4624] to-[#C87A54] rounded-full mb-7 sm:mb-10 shadow-sm w-20 sm:w-24" />
@@ -96,12 +102,13 @@ const About = () => {
 
             {/* Wide Rising Arc Fill Layer */}
             <span
+              ref={fillRef}
               aria-hidden="true"
               style={{
-                clipPath: `circle(${arcRadius} at 50% calc(100% + 220px))`,
-                WebkitClipPath: `circle(${arcRadius} at 50% calc(100% + 220px))`,
+                clipPath: 'circle(218px at 50% calc(100% + 220px))',
+                WebkitClipPath: 'circle(218px at 50% calc(100% + 220px))',
               }}
-              className="pointer-events-none absolute inset-0 z-20 inline-flex items-center justify-center bg-[#8D4624] text-white transition-[clip-path] duration-150 ease-out group-hover:bg-[#6E310E]"
+              className="pointer-events-none absolute inset-0 z-20 inline-flex items-center justify-center bg-[#8D4624] text-white transition-colors duration-200 group-hover:bg-[#6E310E] will-change-[clip-path]"
             >
               Know More
             </span>

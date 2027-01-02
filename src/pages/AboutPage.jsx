@@ -177,24 +177,12 @@ const AboutContent = () => {
   return (
     <section
       id="about"
-      className="relative z-10 w-full scroll-mt-20 overflow-clip rounded-b-2xl sm:rounded-b-3xl md:rounded-b-[3rem]"
+      className="relative z-10 isolate w-full min-h-screen scroll-mt-20 bg-white overflow-clip rounded-b-2xl sm:rounded-b-3xl md:rounded-b-[3rem] shadow-[0_20px_50px_rgba(0,0,0,0.12)]"
     >
-      {/* 1. Feathered gradient ONLY across the top overlap */}
+      {/* 1. Sticky Viewport Layer: Two diagonal corner logos (~60–65% visible) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-12 sm:h-16 md:h-20 bg-gradient-to-b from-transparent via-white/40 to-white z-0"
-      />
-
-      {/* 2. Solid white background starting strictly AFTER the overlap */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-12 sm:top-16 md:top-20 bottom-0 bg-white z-0"
-      />
-
-      {/* 3. Sticky Viewport Layer: Two diagonal corner logos (~60–65% visible) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none sticky top-0 h-screen w-full overflow-hidden z-[1]"
+        className="pointer-events-none sticky top-0 h-screen w-full overflow-hidden z-0 [transform:translateZ(0)]"
       >
         {/* Top-Left Diagonal Corner */}
         <TarpaCircle className="absolute -top-28 -left-28 sm:-top-36 sm:-left-36 md:-top-42 md:-left-42 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px] text-[#8D4624] opacity-[0.10] -rotate-12" />
@@ -202,12 +190,12 @@ const AboutContent = () => {
         {/* Bottom-Right Diagonal Corner */}
         <TarpaCircle className="absolute -bottom-28 -right-28 sm:-bottom-36 sm:-right-36 md:-bottom-42 md:-right-42 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px] text-[#8D4624] opacity-[0.10] rotate-[24deg]" />
 
-        {/* Soft warm glow behind content */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[520px] md:w-[680px] h-[340px] sm:h-[520px] md:h-[680px] bg-[#8D4624] blur-[120px] md:blur-[150px] rounded-full opacity-[0.05]" />
+        {/* Soft warm glow behind content (radial-gradient for smooth Safari scrolling) */}
+        <div className="ambient-glow-brand absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] sm:w-[620px] md:w-[820px] h-[420px] sm:h-[620px] md:h-[820px] rounded-full" />
       </div>
 
-      {/* 4. Scrolling Content Layer pulled up over the sticky diagonal logos */}
-      <div className="relative z-10 -mt-[100vh] pt-20 sm:pt-24 md:pt-28 pb-14 sm:pb-20 px-4 sm:px-6 md:px-12 flex justify-center">
+      {/* 2. Scrolling Content Layer pulled up over the sticky diagonal logos */}
+      <div className="relative z-10 -mt-[100vh] pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-24 px-4 sm:px-6 md:px-12 flex justify-center">
         <div className="max-w-5xl w-full flex flex-col items-center">
           {/* Heading */}
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal italic font-playfair text-[#8D4624] drop-shadow-sm mb-4 sm:mb-6 tracking-tight text-center">
@@ -374,11 +362,11 @@ const AboutContent = () => {
 
 const AboutPage = () => {
   return (
-    <div className="min-h-screen overflow-x-clip">
+    <div className="min-h-screen bg-[#fffdf9] overflow-x-clip">
       <Navbar />
-      <div className="relative z-10">
+      <main className="relative z-10 page-fade-in">
         <AboutContent />
-      </div>
+      </main>
       <Footer reveal />
     </div>
   );
